@@ -484,7 +484,7 @@ pub mod metrics {
     /// macOS traffic lights need this much clear space before the first
     /// control in the titlebar.
     pub fn traffic_light_inset() -> Pixels {
-        z(78.)
+        z(if cfg!(windows) { 8. } else { 78. })
     }
     pub fn status_height() -> Pixels {
         z(26.)

@@ -230,7 +230,7 @@ impl DbUi {
                     .flex_shrink_0()
                     .text_size(metrics::scaled(10.))
                     .text_color(theme.text_faint)
-                    .child("⌘P"),
+                    .child(crate::shortcut_label("⌘P")),
             )
     }
 

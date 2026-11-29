@@ -44,7 +44,11 @@ impl DbUi {
             // An underlined value is not much of an affordance on its own, so
             // the bar says how to open it.
             let opens = if self.foreign_key_at(row, column).is_some() {
-                "  ·  ⌘↵ or ⌥-click to open"
+                if cfg!(target_os = "macos") {
+                    "  ·  ⌘↵ or ⌥-click to open"
+                } else {
+                    "  ·  Ctrl+Enter or Alt-click to open"
+                }
             } else {
                 ""
             };

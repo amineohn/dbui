@@ -591,7 +591,7 @@ fn shortcut_chip(label: &str, theme: &Theme) -> AnyElement {
         .bg(theme.background)
         .text_size(metrics::text_size_small())
         .text_color(theme.text_faint)
-        .child(SharedString::from(label.to_string()))
+        .child(crate::shortcut_label(label))
         .into_any_element()
 }
 
@@ -728,7 +728,7 @@ impl DbUi {
         };
         let kind = palette.kind;
         let key = keystroke.key.as_str();
-        let command = keystroke.modifiers.platform;
+        let command = keystroke.modifiers.secondary();
         let shift = keystroke.modifiers.shift;
 
         if key == "escape" {

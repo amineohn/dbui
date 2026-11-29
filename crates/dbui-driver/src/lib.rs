@@ -13,6 +13,7 @@ mod sessions;
 mod sql_build;
 mod sqlite;
 mod stream;
+#[cfg(unix)]
 mod tunnel;
 
 pub use error::{DriverError, Result};
@@ -46,6 +47,7 @@ pub async fn connect(config: &ConnectionConfig) -> Result<Arc<dyn DatabaseDriver
 /// The adapter keeps the tunnel, so the two share one lifetime: a driver that
 /// is dropped takes its `ssh` with it, and there is no tunnel left running for
 /// a connection nobody holds.
+#[cfg(unix)]
 async fn connect_through_ssh(config: &ConnectionConfig) -> Result<Arc<dyn DatabaseDriver>> {
     let tunnel = tunnel::SshTunnel::open(config).await?;
     let through = tunnel.rewrite(config);
@@ -81,4 +83,12 @@ async fn connect_through_ssh(config: &ConnectionConfig) -> Result<Arc<dyn Databa
         // `uses_ssh` is false for a file; there is nothing to tunnel to.
         Driver::Sqlite => Ok(Arc::new(sqlite::SqliteDriver::connect(config).await?)),
     }
+}
+
+#[cfg(not(unix))]
+async fn connect_through_ssh(config: &ConnectionConfig) -> Result<Arc<dyn DatabaseDriver>> {
+    Err(DriverError::Connect {
+        address: config.ssh.summary(),
+        message: "Built-in SSH tunneling is unavailable on this platform. Open the tunnel separately and connect to its local port.".into(),
+    })
 }

@@ -72,6 +72,32 @@ without `ANALYZE` -- is drawn as a tree, with each step's own share of the cost
 
 ## Install
 
+### Windows x64
+
+Download the `dbui-windows-x64` artifact from a successful **Windows** run
+in the fork's GitHub Actions tab. Extract it and launch `dbui.exe`.
+
+To build locally, install stable Rust for `x86_64-pc-windows-msvc` and
+Visual Studio Build Tools with **Desktop development with C++** and a Windows
+SDK. In PowerShell, run:
+
+```powershell
+cargo build --release --locked -p dbui
+.\target\release\dbui.exe
+cargo test --workspace --locked
+```
+
+Use **Ctrl** for shortcuts shown as **⌘** in the documentation and **Alt**
+for **⌥**. For example, **Ctrl+N** adds a connection, **Ctrl+Enter** runs
+the current SQL statement, and **Ctrl+Shift+P** opens the command palette.
+
+For SSH, open the tunnel with your external SSH client and connect DBUI to
+its local port with **Tunnel** turned off. The in-app updater and automatic
+discovery of TablePlus profiles are macOS features. To update Windows,
+close DBUI and replace the executable with a newer build.
+
+### macOS
+
 Download the latest `.dmg` from
 [Releases](https://github.com/JosueRhea/dbui/releases) and drag dbui to
 Applications.

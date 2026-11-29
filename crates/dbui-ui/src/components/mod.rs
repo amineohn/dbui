@@ -253,7 +253,7 @@ pub(crate) fn menu_row(
             .flex_shrink_0()
             .text_size(metrics::text_size_small())
             .text_color(theme.text_faint)
-            .child(SharedString::from(keys.to_string()))
+            .child(crate::shortcut_label(keys))
     });
     div()
         .id(id)

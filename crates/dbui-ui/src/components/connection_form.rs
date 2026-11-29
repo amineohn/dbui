@@ -342,7 +342,7 @@ impl ConnectionForm {
     }
 
     pub fn handle_key(&mut self, keystroke: &Keystroke, cx: &App) -> bool {
-        if keystroke.key == "tab" && !keystroke.modifiers.platform {
+        if keystroke.key == "tab" && !keystroke.modifiers.secondary() {
             let count = self.focus_len();
             let step = if keystroke.modifiers.shift {
                 count - 1

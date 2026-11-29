@@ -16,6 +16,8 @@
 //! | `DBUI_SSH_PG_USER`    | `postgres`    |                                   |
 //! | `DBUI_SSH_PG_PASSWORD`| (none)        |                                   |
 
+#![cfg(unix)]
+
 use dbui_domain::{ConnectionConfig, Driver, QueryOutcome, TlsMode, Value};
 
 fn enabled() -> bool {
